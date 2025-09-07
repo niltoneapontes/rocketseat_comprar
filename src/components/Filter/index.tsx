@@ -10,12 +10,25 @@ type Props = TouchableOpacityProps & {
 }
 
 export function Filter({ status, isActive, ...props }: Props) {
+  function getTitle() {
+    switch(status) {
+      case FilterStatus.ALL:
+        return 'Todos'
+      case FilterStatus.DONE:
+        return 'Comprados'
+      case FilterStatus.PENDING:
+        return 'Pendentes'
+      default:
+        return 'Todos'
+    }
+  }
+
   return (
     <TouchableOpacity activeOpacity={0.8} style={[styles.container, { opacity: isActive ? 1 : 0.5 }]} {...props}>
 
         <StatusIcon status={status} />
 
-        <Text style={styles.title}>{status === FilterStatus.DONE ? "Comprados" : "Pendentes"}</Text>
+        <Text style={styles.title}>{getTitle()}</Text>
         
     </TouchableOpacity>
   )

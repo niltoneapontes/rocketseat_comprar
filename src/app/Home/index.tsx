@@ -9,12 +9,13 @@ import { useEffect, useState } from 'react';
 import { itemsStorage, ItemStorage } from '@/storage/itemsStorage';
 
 const FILTER_STATUS: FilterStatus[] = [
+  FilterStatus.ALL,
   FilterStatus.PENDING,
-  FilterStatus.DONE
+  FilterStatus.DONE,
 ]
 
 export default function App() {
-  const [filter, setFilter] = useState(FilterStatus.PENDING);
+  const [filter, setFilter] = useState(FilterStatus.ALL);
   const [description, setDescription] = useState('');
   const [items, setItems] = useState<ItemStorage[]>([])
 
@@ -35,7 +36,7 @@ export default function App() {
     Alert.alert('Adicionado', `Adicionado ${description}`)
 
     setDescription('')
-    setFilter(FilterStatus.PENDING)
+    setFilter(FilterStatus.ALL)
   }
 
   function getItemsByStatus() {

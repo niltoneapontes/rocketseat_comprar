@@ -20,7 +20,7 @@ async function get(): Promise<ItemStorage[]> {
 
 async function getByStatus(status: FilterStatus): Promise<ItemStorage[]> {
     const items = await get()
-    return items.filter(item => item.status === status)
+    return status === FilterStatus.ALL ? items : items.filter(item => item.status === status)
 }
 
 async function save(items: ItemStorage[]): Promise<void> {
